@@ -1,0 +1,96 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: #e8eaee; overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+[hidden] { display: none !important; }
+
+.caption { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); width: min(94vw, 760px); z-index: 1;
+  text-align: center; pointer-events: none; font-family: "Gill Sans", "Gill Sans MT", Calibri, "Segoe UI", sans-serif;
+  text-shadow: 0 1px 6px #000, 0 0 2px #000; }
+.caption h1 { margin: 0; font-weight: 500; font-variant: small-caps; letter-spacing: .02em; line-height: 1.05;
+  font-size: clamp(22px, 2.5vw, 42px); }
+.caption .step { margin: .45em 0 0; color: #f2b705; font-size: clamp(13px, 1.02vw, 18px); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+.caption .text { margin: .3em 0 0; color: #dfe4ea; font-size: clamp(13px, 1.05vw, 18px); line-height: 1.4; }
+.caption .next { pointer-events: auto; margin-top: .8em; padding: 3px 12px; font: inherit; font-size: clamp(12px, .95vw, 16px);
+  color: #111; background: #f2b705; border: 1px solid #f2b705; border-radius: 5px; cursor: pointer; text-shadow: none; }
+.caption .next:hover, .caption .next:focus-visible { background: #ffd24d; }
+
+.spin { margin-top: .8em; }
+.spin-now { margin: 0; font-size: clamp(17px, 1.55vw, 27px); }
+.spin-now.pro { color: #5bb8ff; }
+.spin-now.ret { color: #ff715c; }
+.spin-now.still { color: #b8c0ca; }
+.spin-sub, .meter { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+.spin-sub { margin: .3em 0 0; color: #b8c0ca; font-size: clamp(12px, .92vw, 15px); font-variant-numeric: tabular-nums; }
+.meter { display: flex; align-items: center; justify-content: center; gap: .6em; margin-top: .45em; color: #aeb7c2;
+  font-size: clamp(11px, .85vw, 14px); white-space: nowrap; }
+.meter .track { position: relative; flex: 0 0 auto; width: clamp(110px, 10vw, 170px); height: 8px; border-radius: 4px; background: #1b2430;
+  box-shadow: 0 0 0 1px #2c3846; }
+.meter .track::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: #6b7785; }
+.meter i { position: absolute; top: 0; bottom: 0; width: 0; border-radius: 4px; }
+.meter b { position: absolute; left: 50%; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: #fff; }
+
+body.wide .caption { left: 2.2vw; transform: none; width: min(30vw, 430px); text-align: left; }
+body.wide .meter { justify-content: flex-start; }
+
+.foot { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 1em;
+  padding: 0 2.2vw 1.4vh; pointer-events: none; font-size: clamp(11px, 1.05vw, 17px); line-height: 1.3; }
+.foot .credit { pointer-events: auto; }
+.foot .credit span { color: #b8bec8; font-size: .85em; }
+.foot .note { text-align: right; color: #cfd4da; }
+#sourcesBtn { margin-left: .5em; padding: 0 .5em; font: inherit; font-size: .8em; color: #9fd4e0; background: none;
+  border: 1px solid #2f4450; border-radius: 4px; cursor: pointer; }
+
+.controls { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 16px);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 0; padding: 3px 6px;
+  font-size: clamp(12px, .78vw, 15px); color: #cfd6de; background: rgba(10, 14, 20, .78); border: 1px solid #26303c;
+  border-radius: 8px; backdrop-filter: blur(4px); z-index: 2; }
+.controls > * { margin: 0 clamp(6px, .7vw, 14px); }
+.controls > .sep { width: 1px; height: 16px; margin: 0; background: #2c3846; }
+.controls label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.controls select { font: inherit; color: #e8eaee; background: #16202b; border: 1px solid #33414f; border-radius: 5px; padding: 1px 4px; }
+.controls button, #show { padding: 1px 10px; font: inherit; color: #e8eaee; background: #16202b; border: 1px solid #33414f;
+  border-radius: 5px; cursor: pointer; }
+.controls button:hover, #show:hover { border-color: #f2b705; }
+.controls > #pause { margin-right: 0; min-width: 2.4em; }
+.seg { display: flex; }
+.seg button { border-radius: 0; margin-left: -1px; white-space: nowrap; }
+.seg button:first-child { border-radius: 5px 0 0 5px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 5px 5px 0; }
+.seg button[aria-pressed=true] { background: #f2b705; border-color: #f2b705; color: #111; }
+.more-anim { position: fixed; left: 12px; top: 12px; z-index: 3; color: #9aa8b6; font-size: 12px; text-decoration: none; }
+.more-anim:hover, .more-anim:focus-visible { color: #fff; text-decoration: underline; }
+#show { position: fixed; right: 10px; top: 10px; z-index: 2; opacity: .6; }
+#show:hover { opacity: 1; }
+
+dialog { max-width: min(700px, 92vw); color: #dde3ea; background: #0d131a; border: 1px solid #2c3a48; border-radius: 10px;
+  font-size: 14px; line-height: 1.5; }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog h2 { margin: 0 0 .4em; font-size: 18px; }
+dialog h3 { margin: 1em 0 .3em; font-size: 14px; color: #f2b705; }
+dialog ul { margin: 0; padding-left: 1.2em; }
+dialog li + li { margin-top: .3em; }
+dialog a { color: #8fd0e6; }
+dialog button { margin-top: 1em; padding: 4px 14px; font: inherit; color: #e8eaee; background: #16202b; border: 1px solid #33414f; border-radius: 5px; cursor: pointer; }
+
+@media (max-height: 520px) {
+  body.wide .caption { width: min(38vw, 430px); }
+  .caption h1 { font-size: 19px; }
+  .caption .step { font-size: 13px; }
+  .caption .text { font-size: 12.5px; line-height: 1.3; }
+  .caption .next { margin-top: .5em; font-size: 12px; }
+  .spin { margin-top: .5em; }
+  .spin-now { font-size: 16px; }
+  .spin-sub { font-size: 11.5px; }
+  .meter { display: none; }
+}
+
+@media (max-width: 700px) {
+  .controls > * { margin: 0 4px; }
+  .controls > .sep { display: none; }
+  .seg button { padding: 1px 7px; }
+  .caption .text { line-height: 1.32; }
+  .foot { font-size: 11px; }
+  .foot .wide-only { display: none; }
+  .foot .credit span { display: none; }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Planets Spin Anticlockwise</title>
+  <meta name="description" content="Why do most planets spin anticlockwise? A simulation of a young planet sweeping up pebbles in a turning disk of gas, what happens without the gas, and the planets as they spin today.">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <canvas id="scene" role="img" aria-label="A disk of gas and dust turning anticlockwise round a young star"></canvas>
+
+  <header class="caption" id="caption">
+    <h1>Why do planets spin anticlockwise?</h1>
+    <p class="step" id="stepTitle" aria-live="polite">1 · The disk</p>
+    <p class="text" id="stepText"></p>
+    <div class="spin" id="spinBox" hidden>
+      <p class="spin-now still" id="spinNow">Not spinning yet</p>
+      <div class="meter" aria-hidden="true">
+        <span>↻ clockwise</span>
+        <div class="track"><i id="meterFill"></i><b id="meterMark"></b></div>
+        <span>anticlockwise ↺</span>
+      </div>
+      <p class="spin-sub" id="spinSub"></p>
+    </div>
+    <button type="button" class="next" id="next">Next ›</button>
+  </header>
+
+  <footer class="foot">
+    <div class="credit" id="credit">
+      James O'Donoghue · <span>Simulation of a planet growing in a disk</span>
+      <button type="button" id="sourcesBtn">Sources</button>
+    </div>
+    <div class="note" id="note"></div>
+  </footer>
+
+  <a class="more-anim" id="more" href="https://odonoghuespace.github.io/interactive-tools/">← More animations</a>
+  <div class="controls" id="controls">
+    <div class="seg" role="group" aria-label="Step">
+      <button type="button" data-step="0" aria-pressed="true">1 The disk</button>
+      <button type="button" data-step="1" aria-pressed="false">2 Pebbles in gas</button>
+      <button type="button" data-step="2" aria-pressed="false">3 No gas</button>
+      <button type="button" data-step="3" aria-pressed="false">4 Planets today</button>
+    </div>
+    <span class="sep" aria-hidden="true"></span>
+    <label class="pick">Speed
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.25">¼×</option>
+        <option value="0.5">½×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </label>
+    <button type="button" id="pause" aria-label="Pause">❚❚</button>
+    <button type="button" id="restart" title="Start this step again (R)" aria-label="Start this step again">↺</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" id="hide" title="Hide controls (H)">Hide</button>
+  </div>
+  <button type="button" id="show" hidden title="Show controls (H)">Controls</button>
+
+  <dialog id="sources">
+    <h2>How it works</h2>
+    <h3>The simulation</h3>
+    <ul>
+      <li>Steps 2 and 3 follow debris near one young planet, in a frame that rides along with the planet's orbit (Hill's equations). Debris feels the star's tide, the Coriolis effect of the turning frame and the planet's gravity. With gas on, it is also dragged towards the local flow of gas, which orbits like the disk around it. Debris starts on circular orbits in a flat disk; it doesn't pull on itself, and the planet doesn't stir the gas.</li>
+      <li>Pebbles: a stopping time in the gas of 0.3 ÷ Ω (Ω is the orbital rate), roughly half-metre stones near Earth's orbit, or smaller pebbles further out where the gas is thinner. No gas: the same debris on pure orbits.</li>
+      <li>The planet's radius is a tenth of its Hill radius, the distance within which its gravity beats the star's tide (Earth's radius is about 1/235 of its Hill radius). It starts still, with the mass of 100 impacts. Each impact adds its mass and its angular momentum about the planet, measured against the stars: h = x·v<sub>y</sub> − y·v<sub>x</sub> + Ωr². The planet grows at fixed density, and its spin is the total divided by its moment of inertia, 0.4 MR².</li>
+      <li>Day length: the spin as a share of the fastest a planet can turn without flying apart, for a planet as dense as Earth (5.51 g/cm³), which would turn once every 1.41 hours at that limit. With these settings pebbles end at about a quarter of that limit, anticlockwise (a day of about 5½ hours); without gas, close to a third, clockwise (about 4½ hours). Early on, while only a few impacts have landed, the spin is still a matter of chance.</li>
+      <li>Step 1 is a sketch: the dust follows circular orbits, and the planet's neighbourhood is drawn much larger than in reality.</li>
+    </ul>
+    <h3>The planets today</h3>
+    <ul>
+      <li>Axial tilts (obliquity to the orbit) from the NASA Planetary Fact Sheets: Mercury 0.03°, Venus 177.4°, Earth 23.4°, Mars 25.2°, Jupiter 3.1°, Saturn 26.7°, Uranus 97.8°, Neptune 28.3°. Arrows point along each planet's spin axis, so each planet turns anticlockwise seen from its arrow tip; a tilt above 90° means it spins backwards. All are drawn turning at the same speed and size.</li>
+      <li>Their true rotation periods and tilts: <a href="https://odonoghuespace.github.io/planet-tilts-and-spins/" target="_blank" rel="noopener">Planet Tilts and Spins</a>.</li>
+    </ul>
+    <h3>Further reading</h3>
+    <ul>
+      <li>Lissauer &amp; Kary 1991, <i>Icarus</i> 94, 126: the origin of the systematic component of planetary rotation.</li>
+      <li>Dones &amp; Tremaine 1993, <i>Icarus</i> 103, 67: on the origin of planetary spins.</li>
+      <li>Johansen &amp; Lacerda 2010, <i>MNRAS</i> 404, 475: prograde rotation of protoplanets by accretion of pebbles in a gaseous environment.</li>
+      <li>Kokubo &amp; Genda 2010, <i>ApJ</i> 714, L21: giant impacts leave spin axes pointing in random directions.</li>
+      <li>Visser, Ormel, Dominik &amp; Ida 2020, <i>Icarus</i>: spinning up planetary bodies by pebble accretion (<a href="https://arxiv.org/abs/1907.04368" target="_blank" rel="noopener">arXiv:1907.04368</a>).</li>
+    </ul>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>
