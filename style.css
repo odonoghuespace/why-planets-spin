@@ -86,12 +86,26 @@ dialog button { margin-top: 1em; padding: 4px 14px; font: inherit; color: #e8eae
   .meter { display: none; }
 }
 
+/* phones (either way round): shorter captions, no meter, the title only on the first step, a bigger Next button */
+body.compact .meter, body.compact .foot .credit span { display: none; }
+body.compact:not([data-step="0"]) .caption h1 { display: none; }
+body.compact .caption .next { margin-top: .7em; padding: 5px 16px; font-size: 14px; }
+
 @media (max-width: 700px) {
+  .controls { font-size: 14px; }
   .controls > * { margin: 0 4px; }
-  .controls > .sep { display: none; }
-  .seg button { padding: 1px 7px; }
+  .controls > .sep, .controls .nm { display: none; }
+  .controls button, .controls select { padding-top: 4px; padding-bottom: 4px; }
+  .seg button { padding-left: 0; padding-right: 0; min-width: 2.6em; }
   .caption .text { line-height: 1.32; }
   .foot { font-size: 11px; }
   .foot .wide-only { display: none; }
   .foot .credit span { display: none; }
+}
+
+@media (max-width: 359px) {
+  .controls { font-size: 13px; padding: 3px 4px; }
+  .controls > * { margin: 0 2px; }
+  .seg button { min-width: 2.3em; }
+  #pause, #restart, #hide { padding-left: 7px; padding-right: 7px; }
 }

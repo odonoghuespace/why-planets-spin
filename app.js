@@ -151,30 +151,42 @@ function advanceSim(dt) {
 const STEPS = [
   { t: 'The disk', key: 'The disk',
     text: 'Planets grow in a disk of dust that turns anticlockwise round a young star (seen from above its north pole), so they all orbit that way. Inner parts go round faster than outer parts: watch the line of dust wind into a spiral.',
-    note: 'Seen from above the north pole<span class="wide-only"> · not to scale</span>',
+    short: 'Planets grow in a disk of dust that turns anticlockwise round a young star (seen from above). Inner parts go round faster, so the line of dust winds into a spiral.',
+    note: 'Seen from above the north pole<span class="wide-only"> · not to scale</span>', noteC: '',
     aria: 'A disk of dust turning anticlockwise round a young star, with a young planet on its orbit' },
   { t: 'A planet grows', key: 'A planet grows',
     text: 'Now ride along with a young planet; the star is off to the left. Dust inside its orbit overtakes it and dust outside falls behind. Close in, the dust swirls round and hits at an angle: a head-on hit only adds weight, but a slanting hit also gives a twist. More hits slant anticlockwise (blue) than clockwise (red), and they slant further, so the twists add up: the planet, which started still, spins up anticlockwise.',
-    note: `<span class="wide-only">Riding along with the planet · </span>${ZOOMHINT}`,
+    short: 'Ride along with a young planet. Dust swirls in and hits it at a slant, giving it a twist. More hits twist it anticlockwise (blue) than clockwise (red), so it spins up anticlockwise.',
+    note: `<span class="wide-only">Riding along with the planet · </span>${ZOOMHINT}`, noteC: ZOOMHINT,
     aria: 'Dust swirling onto a young planet at an angle, which spins it up anticlockwise' },
   { t: 'The planets today', key: 'Planets today',
     text: 'Six of the eight planets spin anticlockwise, the way they formed. Later giant collisions could tip a spin any way: the one that made the Moon set Earth’s spin, and big hits may be why Venus spins backwards and Uranus lies on its side.',
-    note: 'Arrows along the spin axes<span class="wide-only"> · tilts to scale</span>',
+    short: 'Six of the eight planets spin anticlockwise, the way they formed. Later giant impacts may be why Venus spins backwards and Uranus lies on its side.',
+    note: 'Arrows along the spin axes<span class="wide-only"> · tilts to scale</span>', noteC: '',
     aria: 'The eight planets with their axial tilts and spin directions: all anticlockwise except Venus, and Uranus on its side' }
 ];
 function setStep(i) {
   st.step = i;
   document.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.step === i));
   const s = STEPS[i];
+  document.body.dataset.step = i;
   $('stepTitle').textContent = `Step ${i + 1} of ${NSTEP} · ${s.t}`;
-  $('stepText').textContent = s.text;
-  $('note').innerHTML = s.note;
+  applyText();
   $('next').textContent = i < NSTEP - 1 ? `Next: ${STEPS[i + 1].t} ›` : 'Back to the start';
   $('spinBox').hidden = !SIM(i);
   cv.setAttribute('aria-label', s.aria);
   if (SIM(i)) { st.zoom = 1; resetSim(); }
   updReadout();
   layoutDirty = true;
+}
+// phones, either way round, get the short caption and fewer labels
+const isCompact = () => innerWidth <= 700 || innerHeight <= 520;
+let compact = isCompact();
+function applyText() {
+  const s = STEPS[st.step];
+  document.body.classList.toggle('compact', compact);
+  $('stepText').textContent = compact ? s.short : s.text;
+  $('note').innerHTML = compact ? s.noteC : s.note;
 }
 function restartStep() {
   if (SIM(st.step)) resetSim(); else T = 0;
@@ -185,7 +197,7 @@ function updReadout() {
   const f = spinF(), a = Math.abs(f), el = $('spinNow');
   if (a < STILL) { el.textContent = 'Not spinning yet'; el.className = 'spin-now still'; }
   else { el.textContent = f > 0 ? '↺ Spinning anticlockwise' : '↻ Spinning clockwise'; el.className = 'spin-now ' + (f > 0 ? 'pro' : 'ret'); }
-  const n = sim.hits, day = a < STILL ? '' : `A day lasts ${fmtDay(a)} (at Earth’s density) · `;
+  const n = sim.hits, day = a < STILL ? '' : compact ? `Day: ${fmtDay(a)} · ` : `A day lasts ${fmtDay(a)} (at Earth’s density) · `;
   $('spinSub').textContent = `${day}${n.toLocaleString()} impact${n === 1 ? '' : 's'}`;
   const m = clamp(f / .4, -1, 1), fill = $('meterFill');
   $('meterMark').style.left = `${50 + 50 * m}%`;
@@ -221,6 +233,7 @@ function layout() {
   layoutDirty = false;
   const W = innerWidth, H = innerHeight, wide = W > H * 1.15 && W >= 720;
   document.body.classList.toggle('wide', wide);
+  if (isCompact() !== compact) { compact = !compact; applyText(); }
   const ctl = $('controls'), more = $('more'), cap = $('caption');
   more.hidden = !st.controls;
   ctl.style.top = '8px';
@@ -331,7 +344,7 @@ function drawSim() {
   // where the planet's gravity beats the star's tide (the Hill sphere)
   g.setLineDash([4, 5]); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1;
   g.beginPath(); g.arc(cx, cy, sc, 0, TAU); g.stroke(); g.setLineDash([]);
-  if (sc > 70) {
+  if (sc > 70 && !compact) {
     const s = 'the planet’s gravity wins inside this circle'; g.font = '400 12px "Segoe UI", system-ui, sans-serif';
     const hw = g.measureText(s).width / 2 + 4, ins = L.inset, clear = y => cx + hw < ins.x || y - 8 > ins.y + ins.s || y + 8 < ins.y;
     if (clear(cy - sc - 11)) label(s, cx, cy - sc - 11, 'center', MUTE, 12);
@@ -384,6 +397,7 @@ function drawSim() {
   // which way is which (moved off the bottom corners when the charts sit there)
   const pan = L.pan, low = !(pan && pan.over);
   label('◀ to the star', R.x0 + 6, cy, 'left', MUTE, 12);
+  if (compact) return;
   label('↑ inner dust overtakes', R.x0 + 6, low ? R.y1 - 10 : cy + 20, 'left', MUTE, 12);
   label('outer dust falls behind ↓', R.x1 - 6, low || !pan.spin ? R.y1 - 10 : cy, 'right', MUTE, 12);
 }
@@ -414,7 +428,7 @@ function drawFan(p) {
   panelBox(p);
   const { small, fs, pad, leg, fx, fy, Rf } = fanGeom(p), N = A.np + A.nr;
   text('How the dust hits', p.x + pad, p.y + pad + 7, 'left', INK, fs + 1, 600);
-  if (!small || p.w >= 200) {   // key for the dashed lines
+  if (!small) {   // key for the dashed lines
     const w = text('average', p.x + p.w - pad, p.y + pad + 7, 'right', MUTE, fs - 1);
     g.setLineDash([5, 3]); g.strokeStyle = SOFT; g.lineWidth = 1.5; g.beginPath();
     g.moveTo(p.x + p.w - pad - w - 24, p.y + pad + 7); g.lineTo(p.x + p.w - pad - w - 5, p.y + pad + 7); g.stroke(); g.setLineDash([]);
@@ -443,7 +457,7 @@ function drawFan(p) {
   }
   // the average direction of each kind of hit, as a dashed arrow onto the surface
   for (const [n, s, sg] of [[A.np, A.sp, 1], [A.nr, A.sr, -1]]) {
-    if (n < 5) continue;
+    if (n < 5 || small) continue;
     const a = cang(sg * s / n), ux = Math.cos(a), uy = Math.sin(a), L0 = Rf + 4;
     g.setLineDash([5, 3]); g.strokeStyle = SOFT; g.lineWidth = 1.5; g.beginPath();
     g.moveTo(fx + ux * L0, fy + uy * L0); g.lineTo(fx + ux * 8, fy + uy * 8); g.stroke(); g.setLineDash([]);
@@ -482,7 +496,7 @@ function drawSpin(p) {
   const S = spinScale(p), { small, fs, pad, l, r, t, b, N, X, Y } = S, y0 = Y(0);
   const f = spinF();
   text('How fast it spins', p.x + pad, p.y + pad + 7, 'left', INK, fs + 1, 600);
-  if (Math.abs(f) > STILL) text(`${fmtDay(Math.abs(f)).replace(' hours', '-hour').replace(' Earth days', '-day')} day`, p.x + p.w - pad, p.y + pad + 7, 'right', INK, fs);
+  if (Math.abs(f) > STILL) { const d = fmtDay(Math.abs(f)); text(d.endsWith(' hours') ? `${d.replace(' hours', '-hour')} day` : `day: ${d}`, p.x + p.w - pad, p.y + pad + 7, 'right', INK, fs); }
   g.fillStyle = 'rgba(255,255,255,.26)'; g.fillRect(l, Math.round(y0), r - l, 1);
   text('↺', p.x + pad, (t + y0) / 2, 'left', MUTE, fs + 1);
   text('↻', p.x + pad, (y0 + b) / 2, 'left', MUTE, fs + 1);

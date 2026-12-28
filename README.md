@@ -13,6 +13,8 @@ Why do most planets spin anticlockwise, seen from above the Sun's north pole? Th
   - The read-out gives the planet's day length, assuming it is as dense as Earth. A small view shows where the planet is in the disk.
 - **The planets today:** the eight planets with their true axial tilts and spin directions. Six spin anticlockwise, Venus spins backwards and Uranus lies on its side.
 
+On phones the captions are shorter, the controls fit on one row, and the riding-along view and the fan have fewer labels.
+
 Speed runs from ¼× to 8×. Scroll or pinch to zoom the riding-along view; double-click resets it. Hover over or tap a chart to read its numbers. **← →** or **1–3** change step, **R** restarts the step, space pauses and **H** hides the controls.
 
 ## Method

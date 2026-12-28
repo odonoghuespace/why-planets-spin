@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why Planets Spin Anticlockwise</title>
   <meta name="description" content="Why do most planets spin anticlockwise? Ride along with a young planet as dust from a turning disk hits it at an angle and spins it up, then see the planets as they spin today.">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <canvas id="scene" role="img" aria-label="A disk of dust turning anticlockwise round a young star" aria-describedby="chartText"></canvas>
@@ -38,12 +38,12 @@
   <a class="more-anim" id="more" href="https://odonoghuespace.github.io/interactive-tools/">← More animations</a>
   <div class="controls" id="controls">
     <div class="seg" role="group" aria-label="Step">
-      <button type="button" data-step="0" aria-pressed="true">1 The disk</button>
-      <button type="button" data-step="1" aria-pressed="false">2 A planet grows</button>
-      <button type="button" data-step="2" aria-pressed="false">3 Planets today</button>
+      <button type="button" data-step="0" aria-pressed="true" aria-label="Step 1: The disk">1<span class="nm"> The disk</span></button>
+      <button type="button" data-step="1" aria-pressed="false" aria-label="Step 2: A planet grows">2<span class="nm"> A planet grows</span></button>
+      <button type="button" data-step="2" aria-pressed="false" aria-label="Step 3: Planets today">3<span class="nm"> Planets today</span></button>
     </div>
     <span class="sep" aria-hidden="true"></span>
-    <label class="pick">Speed
+    <label class="pick"><span class="nm">Speed</span>
       <select id="speed" aria-label="Playback speed">
         <option value="0.25">¼×</option>
         <option value="0.5">½×</option>
@@ -87,6 +87,6 @@
     <form method="dialog"><button>Close</button></form>
   </dialog>
 
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>
