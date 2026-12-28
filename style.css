@@ -3,6 +3,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #e8eaee; overflow
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .caption { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); width: min(94vw, 760px); z-index: 1;
   text-align: center; pointer-events: none; font-family: "Gill Sans", "Gill Sans MT", Calibri, "Segoe UI", sans-serif;
@@ -17,8 +18,8 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; t
 
 .spin { margin-top: .8em; }
 .spin-now { margin: 0; font-size: clamp(17px, 1.55vw, 27px); }
-.spin-now.pro { color: #5bb8ff; }
-.spin-now.ret { color: #ff715c; }
+.spin-now.pro { color: #42a3ee; }
+.spin-now.ret { color: #f0624d; }
 .spin-now.still { color: #b8c0ca; }
 .spin-sub, .meter { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
 .spin-sub { margin: .3em 0 0; color: #b8c0ca; font-size: clamp(12px, .92vw, 15px); font-variant-numeric: tabular-nums; }
